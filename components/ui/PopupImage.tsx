@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,8 +13,8 @@ export default function PopupImage() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
         setIsOpen(false);
       }
     };
@@ -47,52 +48,62 @@ export default function PopupImage() {
         role="dialog"
         aria-modal="true"
         aria-label="Alianza institucional con la Universidad Católica del Norte"
-        onClick={(e) => e.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
         style={{
           position: "relative",
           width: "100%",
           maxWidth: "1100px",
+          maxHeight: "90vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
           animation: "popupAppear 0.35s ease",
         }}
       >
+        {/* Botón para cerrar */}
         <button
+          type="button"
           onClick={() => setIsOpen(false)}
-          aria-label="Cerrar anuncio"
+          aria-label="Cerrar ventana"
           style={{
             position: "absolute",
             top: "-16px",
-            right: "-12px",
+            right: "-16px",
+            zIndex: 2,
             width: "42px",
             height: "42px",
             borderRadius: "50%",
             border: "2px solid white",
-            background: "#073b78",
+            backgroundColor: "#064b85",
             color: "white",
-            fontSize: "28px",
+            fontSize: "25px",
+            fontWeight: "bold",
             cursor: "pointer",
-            zIndex: 10,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            boxShadow: "0 3px 12px rgba(0,0,0,0.3)",
           }}
         >
           ×
         </button>
 
-        
-      <img
-        src="/images/Virtual.JPG"
-        alt="Alianza entre el Colegio La Sagrada Familia y la Universidad Católica del Norte"
-        style={{
-          display: "block",
-          width: "100%",
-          height: "auto",
-          maxHeight: "85vh",
-          objectFit: "contain",
-          borderRadius: "12px",
-        }}
-      />
-        
+        {/* Imagen del anuncio */}
+        <img
+          src="/images/Virtual.JPG"
+          alt="Alianza entre el Colegio La Sagrada Familia y la Universidad Católica del Norte"
+          style={{
+            display: "block",
+            width: "100%",
+            height: "auto",
+            maxHeight: "85vh",
+            objectFit: "contain",
+            borderRadius: "12px",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.4)",
+          }}
+        />
+      </div>
+
       <style>{`
         @keyframes popupAppear {
           from {
