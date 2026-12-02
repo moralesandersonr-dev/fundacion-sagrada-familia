@@ -13,7 +13,9 @@ export default function PopupImage() {
     if (!isOpen) return;
 
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
     };
 
     document.body.style.overflow = "hidden";
@@ -53,7 +55,6 @@ export default function PopupImage() {
           animation: "popupAppear 0.35s ease",
         }}
       >
-        {/* Botón para cerrar */}
         <button
           onClick={() => setIsOpen(false)}
           aria-label="Cerrar anuncio"
@@ -78,9 +79,8 @@ export default function PopupImage() {
           ×
         </button>
 
-        {/* Imagen institucional */}
         <img
-          src="/images/Virtualidad.JPG"
+          src="/images/Virtual.JPG"
           alt="Alianza entre el Colegio La Sagrada Familia y la Universidad Católica del Norte"
           style={{
             display: "block",
@@ -94,7 +94,7 @@ export default function PopupImage() {
         />
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes popupAppear {
           from {
             opacity: 0;
