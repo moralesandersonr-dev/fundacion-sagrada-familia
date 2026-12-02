@@ -1,6 +1,9 @@
+
 import type { Metadata } from "next";
 
 import "./globals.css";
+
+import PopupImage from "@/components/PopupImage";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -26,7 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>
+        <PopupImage />
+        {children}
+      </body>
     </html>
   );
 }
