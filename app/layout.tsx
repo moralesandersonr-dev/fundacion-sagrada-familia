@@ -1,9 +1,8 @@
-
 import type { Metadata } from "next";
 
 import "./globals.css";
 
-import PopupImage from "/components/ui/PopupImage";
+import PopupImage from "@/components/ui/PopupImage";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
