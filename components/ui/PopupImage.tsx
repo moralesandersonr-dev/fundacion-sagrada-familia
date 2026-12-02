@@ -79,21 +79,20 @@ export default function PopupImage() {
           ×
         </button>
 
-        <img
-          src="/images/Virtual.JPG"
-          alt="Alianza entre el Colegio La Sagrada Familia y la Universidad Católica del Norte"
-          style={{
-            display: "block",
-            width: "100%",
-            height: "auto",
-            maxHeight: "88vh",
-            objectFit: "contain",
-            borderRadius: "12px",
-            boxShadow: "0 10px 50px rgba(0,0,0,0.35)",
-          }}
-        />
-      </div>
-
+        
+      <img
+        src="/images/Virtual.JPG"
+        alt="Alianza entre el Colegio La Sagrada Familia y la Universidad Católica del Norte"
+        style={{
+          display: "block",
+          width: "100%",
+          height: "auto",
+          maxHeight: "85vh",
+          objectFit: "contain",
+          borderRadius: "12px",
+        }}
+      />
+        
       <style>{`
         @keyframes popupAppear {
           from {
